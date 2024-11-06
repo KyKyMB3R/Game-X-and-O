@@ -6,7 +6,6 @@ public class Operational {
     static int playerNumber;
     static String winner = " ";
     static String[] field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9",};
-
     static String variable;
 
     public static void equatingPlayer() {
@@ -19,7 +18,7 @@ public class Operational {
         if (playerNumber == 1) {
             System.out.println("Ходят нолики");
             variable = "O";
-        } else {
+        } else if (playerNumber == 2){
             System.out.println("Ходят крестики");
             variable = "X";
         }
@@ -91,15 +90,15 @@ public class Operational {
         for (int i = 0; i < 3; i++) {
             System.out.print(field[i] + " ");
         }
-        System.out.println("");
+        System.out.println(" ");
         for (int i = 3; i < 6; i++) {
             System.out.print(field[i] + " ");
         }
-        System.out.println("");
+        System.out.println(" ");
         for (int i = 6; i < 9; i++) {
             System.out.print(field[i] + " ");
         }
-        System.out.println("");
+        System.out.println(" ");
     }
 
     public static void players(String playerName) {
