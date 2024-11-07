@@ -100,18 +100,30 @@ public class Operational {
     }
 
     public static void fieldShower() {
+        System.out.println("      +");
+        System.out.println("      |");
+        System.out.println("     / \\");
+        System.out.println("    /   \\");
+        System.out.println("   /     \\");
+        System.out.println("  /       \\");
+        System.out.println(" /         \\");
+        System.out.println("/---_---_---\\");
+        System.out.print("| ");
         for (int i = 0; i < 3; i++) {
-            System.out.print(field[i] + " ");
+            System.out.print(field[i] + " | ");
         }
-        System.out.println(" ");
+        System.out.println("\n|---|---|---|");
+        System.out.print("| ");
         for (int i = 3; i < 6; i++) {
-            System.out.print(field[i] + " ");
+            System.out.print(field[i] + " | ");
         }
-        System.out.println(" ");
+        System.out.println("\n|---|---|---|");
+        System.out.print("| ");
         for (int i = 6; i < 9; i++) {
-            System.out.print(field[i] + " ");
+            System.out.print(field[i] + " | ");
         }
-        System.out.println(" ");
+
+        System.out.println("\n\\---|---|---/");
     }
 
     public static void players(String playerName) {

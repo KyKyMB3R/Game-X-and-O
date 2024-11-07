@@ -57,6 +57,7 @@ public class GameWithComputer {
                 Operational.fieldShower();
                 Operational.playerNumber = 1;
                 Operational.currentTurn();
+                System.out.println("Введите индекс клетки или выход для завершения игры");
                 Operational.input = reader.readLine();
                 if (Operational.input.equalsIgnoreCase("выход")) {
                     break;
@@ -84,8 +85,10 @@ public class GameWithComputer {
                 Operational.fieldShower();
                 Operational.playerNumber = 2;
                 Operational.currentTurn();
+                System.out.println("Введите индекс клетки или выход для завершения игры");
                 Operational.input = reader.readLine();
                 if (Operational.input.equalsIgnoreCase("выход")) {
+                    System.out.println("Выход из игры");
                     break;
                 }
                 try {
