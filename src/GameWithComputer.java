@@ -10,6 +10,7 @@ public class GameWithComputer {
         Random rn = new Random();
         while (true) {
             if (Operational.winner.equalsIgnoreCase("1")) { // Победа
+                Operational.fieldShower();
                 System.out.println("Сброс поля");
                 break;
             }
