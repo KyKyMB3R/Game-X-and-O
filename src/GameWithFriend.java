@@ -21,6 +21,12 @@ public class GameWithFriend {
             if (Operational.input.equalsIgnoreCase("выход")) {
                 break;
             }
+            try {
+                Integer.parseInt(Operational.input);
+            } catch (NumberFormatException exception) {
+                System.out.println("Ошибка ввода");
+                continue;
+            }
             if (Integer.parseInt(Operational.input) <= 0) {
                 System.out.println("Ошибка повторите");
                 continue;

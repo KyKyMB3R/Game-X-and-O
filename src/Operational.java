@@ -7,6 +7,7 @@ public class Operational {
     static String winner = " ";
     static String[] field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9",};
     static String variable;
+    static String reEntry = " ";
 
     public static void equatingPlayer() {
         for (int i = 1; i <= moveNumber; i++) {
@@ -18,7 +19,7 @@ public class Operational {
         if (playerNumber == 1) {
             System.out.println("Ходят нолики");
             variable = "O";
-        } else if (playerNumber == 2){
+        } else if (playerNumber == 2) {
             System.out.println("Ходят крестики");
             variable = "X";
         }
@@ -53,37 +54,49 @@ public class Operational {
         }
     }
 
+
     public static void enter(String input) {
+        if (reEntry.contains(input)) {
+            return;
+        }
         switch (input) {
             case "1":
                 field[0] = variable;
+                reEntry += input;
                 break;
             case "2":
                 field[1] = variable;
+                reEntry += input;
                 break;
             case "3":
                 field[2] = variable;
+                reEntry += input;
                 break;
             case "4":
                 field[3] = variable;
+                reEntry += input;
                 break;
             case "5":
                 field[4] = variable;
+                reEntry += input;
                 break;
             case "6":
                 field[5] = variable;
+                reEntry += input;
                 break;
             case "7":
                 field[6] = variable;
+                reEntry += input;
                 break;
             case "8":
                 field[7] = variable;
+                reEntry += input;
                 break;
             case "9":
                 field[8] = variable;
+                reEntry += input;
                 break;
         }
-
     }
 
     public static void fieldShower() {
