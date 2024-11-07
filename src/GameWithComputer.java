@@ -23,7 +23,7 @@ public class GameWithComputer {
             if (Game.randomNum == 1) {         // комп ходит за крестики
                 Operational.playerNumber = 2;
                 int randomNum = rn.nextInt(9) + 1;
-                if(Operational.reEntry.contains(String.valueOf(randomNum))) {
+                if (Operational.reEntry.contains(String.valueOf(randomNum))) {
                     System.out.print(" ");
                 } else {
                     System.out.println(STR."Игра с компьютером ход номер: \{Operational.moveNumber}");
@@ -35,11 +35,10 @@ public class GameWithComputer {
                     Operational.moveNumber++;
                     Operational.fieldShower();
                 }
-            }
-            else if (Game.randomNum == 3) {         // комп ходит за нолики
+            } else if (Game.randomNum == 3) {         // комп ходит за нолики
                 Operational.playerNumber = 1;
                 int randomNum = rn.nextInt(9) + 1;
-                if(Operational.reEntry.contains(String.valueOf(randomNum))) {
+                if (Operational.reEntry.contains(String.valueOf(randomNum))) {
                     continue;
                 } else {
                     System.out.println(STR."Игра с компьютером ход номер: \{Operational.moveNumber}");
@@ -51,8 +50,7 @@ public class GameWithComputer {
                     Operational.moveNumber++;
 
                 }
-            }
-            else if (Game.randomNum == 4) {            // я хожу за нолики
+            } else if (Game.randomNum == 4) {            // я хожу за нолики
                 System.out.println(STR."Игра с компьютером ход номер: \{Operational.moveNumber}");
                 Operational.fieldShower();
                 Operational.playerNumber = 1;
@@ -79,8 +77,7 @@ public class GameWithComputer {
                 Operational.enter(Operational.input);
                 Game.randomNum = 1;
                 Operational.moveNumber++;
-            }
-            else if (Game.randomNum == 2) {            // я хожу за крестики
+            } else if (Game.randomNum == 2) {            // я хожу за крестики
                 System.out.println(STR."Игра с компьютером ход номер: \{Operational.moveNumber}");
                 Operational.fieldShower();
                 Operational.playerNumber = 2;

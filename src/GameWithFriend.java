@@ -13,7 +13,7 @@ public class GameWithFriend {
             System.out.println("Введите индекс клетки");
             System.out.println("Введите выход чтобы завершить");
             Operational.checker();
-            if (Operational.winner.equalsIgnoreCase("1"))  { // Победа
+            if (Operational.winner.equalsIgnoreCase("1")) { // Победа
                 System.out.println("Сброс поля");
                 break;
             }
