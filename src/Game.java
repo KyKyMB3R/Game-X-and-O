@@ -4,8 +4,8 @@ import java.io.InputStreamReader;
 import java.util.Random;
 
 public class Game {
-    static int randomNum;
-
+    static int randomNum = 1;
+    static String playersName = " ";
     public static void main() throws IOException {
         Random rn = new Random();
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
@@ -20,8 +20,7 @@ public class Game {
                 GameWithComputer.computer();
             } else if (inputVariable.equals("2")) {
                 System.out.println("Введите имена игроков через пробел");
-                String playersName = reader.readLine();
-                Operational.players(playersName);
+                Operational.players(reader.readLine());
                 System.out.println(" ");
                 GameWithFriend.friend();
             }

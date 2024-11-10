@@ -4,10 +4,12 @@ public class Operational {
     static int moveNumber = 1;
     static String input;
     static int playerNumber;
-    static String winner = " ";
-    static String[] field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9",};
+    static String[] field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
     static String variable;
     static String reEntry = " ";
+    static String player1 = " ";
+    static String player2 = " ";
+    static boolean isWinner = false;
 
     public static void equatingPlayer() {
         for (int i = 1; i <= moveNumber; i++) {
@@ -44,16 +46,16 @@ public class Operational {
 
             if ((first.equals("O")) && first.equals(second) && second.equals(third)) {
                 System.out.println("ПОБЕДА НОЛИКОВ");
-                winner = "1";  // Победа
-                System.out.println("ПОБЕДА НОЛИКОВ");
+                isWinner = true;  // Победа
+                break;
             }
             if (first.equals("X") && first.equals(second) && second.equals(third)) {
-                winner = "1";  // Победа
+                isWinner = true;  // Победа
                 System.out.println("ПОБЕДА КРЕСТИКОВ");
+                break;
             }
         }
     }
-
 
     public static void enter(String input) {
         if (reEntry.contains(input)) {
@@ -100,13 +102,6 @@ public class Operational {
     }
 
     public static void fieldShower() {
-        System.out.println("      +");
-        System.out.println("      |");
-        System.out.println("     / \\");
-        System.out.println("    /   \\");
-        System.out.println("   /     \\");
-        System.out.println("  /       \\");
-        System.out.println(" /         \\");
         System.out.println("/---_---_---\\");
         System.out.print("| ");
         for (int i = 0; i < 3; i++) {
@@ -122,7 +117,6 @@ public class Operational {
         for (int i = 6; i < 9; i++) {
             System.out.print(field[i] + " | ");
         }
-
         System.out.println("\n\\---|---|---/");
     }
 
@@ -130,7 +124,47 @@ public class Operational {
         Random rn = new Random();
         String[] playerNameSplit = playerName.split(" ");
         int randomNum = rn.nextInt(2) + 1;
-        System.out.println("Игрок " + playerNameSplit[randomNum - 1] + " играет за крестики");
+        int indexPl1 = randomNum - 1;
+        player1 = playerNameSplit[indexPl1];
+        System.out.println(player1 + " Игрок 1");
+        player2 = playerNameSplit[indexPl1 == 0 ? 1 : 0];
+        System.out.println(player2 + " Игрок 2");
+    }
+
+    // Функция для проверки возможного победного хода
+    public static int canWin(String playerSymbol) {
+        int[][] winningCombinations = {
+                {0, 1, 2}, {3, 4, 5}, {6, 7, 8},
+                {0, 3, 6}, {1, 4, 7}, {2, 5, 8},
+                {0, 4, 8}, {2, 4, 6}
+        };
+
+        for (int[] combination : winningCombinations) {
+            int countPlayer = 0;
+            int emptyCell = -1;
+            for (int i = 0; i < 3; i++) {
+                if (field[combination[i]].equals(playerSymbol)) {
+                    countPlayer++;
+                } else if (field[combination[i]].equals(String.valueOf(combination[i] + 1))) {
+                    emptyCell = combination[i];
+                }
+            }
+
+            if (countPlayer == 2 && emptyCell != -1) {
+                return emptyCell;  // Возвращаем индекс пустой клетки для победы
+            }
+        }
+
+        return -1; // Нет выигрышного хода
+    }
+
+    // Функция для блокировки хода противника
+    public static void blockOpponent() {
+        String opponent = (playerNumber == 1) ? "X" : "O"; // Находим символ противника
+        int blockMove = canWin(opponent); // Проверяем, есть ли возможность у противника выиграть
+        if (blockMove != -1) {
+            System.out.println("Компьютер блокирует победу противника!");
+            enter(String.valueOf(blockMove + 1));
+        }
     }
 }
-
