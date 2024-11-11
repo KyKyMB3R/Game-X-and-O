@@ -85,5 +85,6 @@ public class GameWithFriend {
             Game.randomNum -= 1;
         }
         }
+
     }
 

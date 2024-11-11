@@ -5,7 +5,6 @@ import java.util.Random;
 
 public class Game {
     static int randomNum = 1;
-    static String playersName = " ";
     public static void main() throws IOException {
         Random rn = new Random();
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));

@@ -3,13 +3,14 @@ import java.util.Random;
 public class Operational {
     static int moveNumber = 1;
     static String input;
-    static int playerNumber;
+    static int playerNumber = 0;
     static String[] field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
     static String variable;
-    static String reEntry = " ";
-    static String player1 = " ";
-    static String player2 = " ";
+    static String reEntry = "";
+    static String player1 = "";
+    static String player2 = "";
     static boolean isWinner = false;
+    static String reRepeatMove = " ";
 
     public static void equatingPlayer() {
         for (int i = 1; i <= moveNumber; i++) {
@@ -47,59 +48,61 @@ public class Operational {
             if ((first.equals("O")) && first.equals(second) && second.equals(third)) {
                 System.out.println("ПОБЕДА НОЛИКОВ");
                 isWinner = true;  // Победа
-                break;
+                return;
             }
             if (first.equals("X") && first.equals(second) && second.equals(third)) {
                 isWinner = true;  // Победа
                 System.out.println("ПОБЕДА КРЕСТИКОВ");
-                break;
+                return;
             }
         }
     }
 
     public static void enter(String input) {
+
         if (reEntry.contains(input)) {
             return;
         }
-        switch (input) {
-            case "1":
-                field[0] = variable;
-                reEntry += input;
-                break;
-            case "2":
-                field[1] = variable;
-                reEntry += input;
-                break;
-            case "3":
-                field[2] = variable;
-                reEntry += input;
-                break;
-            case "4":
-                field[3] = variable;
-                reEntry += input;
-                break;
-            case "5":
-                field[4] = variable;
-                reEntry += input;
-                break;
-            case "6":
-                field[5] = variable;
-                reEntry += input;
-                break;
-            case "7":
-                field[6] = variable;
-                reEntry += input;
-                break;
-            case "8":
-                field[7] = variable;
-                reEntry += input;
-                break;
-            case "9":
-                field[8] = variable;
-                reEntry += input;
-                break;
+            switch (input) {
+                case "1":
+                    field[0] = variable;
+                    reEntry += input;
+                    break;
+                case "2":
+                    field[1] = variable;
+                    reEntry += input;
+                    break;
+                case "3":
+                    field[2] = variable;
+                    reEntry += input;
+                    break;
+                case "4":
+                    field[3] = variable;
+                    reEntry += input;
+                    break;
+                case "5":
+                    field[4] = variable;
+                    reEntry += input;
+                    break;
+                case "6":
+                    field[5] = variable;
+                    reEntry += input;
+                    break;
+                case "7":
+                    field[6] = variable;
+                    reEntry += input;
+                    break;
+                case "8":
+                    field[7] = variable;
+                    reEntry += input;
+                    break;
+                case "9":
+                    field[8] = variable;
+                    reEntry += input;
+                    break;
+            }
         }
-    }
+
 
     public static void fieldShower() {
         System.out.println("/---_---_---\\");
@@ -167,4 +170,5 @@ public class Operational {
             enter(String.valueOf(blockMove + 1));
         }
     }
-}
+
+    }
