@@ -28,10 +28,12 @@ public class GameWithComputer {
             if (player0 == 1) {
                 switch (Operational.player1) {
                     case "computer":
+                        System.out.println("Ходит комп за крестики");
                         indexMove = String.valueOf(Operational.computerMotion(1));
                         Operational.enter(indexMove);
                         break;
                     case "player":
+                        System.out.println("Ходит игрок за крестики");
                         indexMove = String.valueOf(Operational.playerMotion(1));
                         Operational.enter(indexMove);
                         break;
@@ -39,10 +41,12 @@ public class GameWithComputer {
             } else if (player0 == 0) {
                 switch (Operational.player2) {
                     case "computer":
+                        System.out.println("Ходит комп за нолики");
                         indexMove = String.valueOf(Operational.computerMotion(2));
                         Operational.enter(indexMove);
                         break;
                     case "player":
+                        System.out.println("Ходит игрок за нолики");
                         indexMove = String.valueOf(Operational.playerMotion(2));
                         Operational.enter(indexMove);
                         break;
