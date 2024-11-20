@@ -3,9 +3,6 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Random;
 
-public class Game {
-    static int randomNum = 1;
-
     public static void main() throws IOException {
         Random rn = new Random();
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
@@ -22,4 +19,3 @@ public class Game {
             }
         }
     }
-}

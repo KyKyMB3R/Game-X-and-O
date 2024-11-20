@@ -20,7 +20,6 @@ public class Operational {
     static String input;
 
     public static void checker() {
-        // Все возможные выигрышные комбинации
         int[][] winningCombinations = {
                 {0, 1, 2}, // строка 1
                 {3, 4, 5}, // строка 2
