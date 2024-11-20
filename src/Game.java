@@ -5,6 +5,7 @@ import java.util.Random;
 
 public class Game {
     static int randomNum = 1;
+
     public static void main() throws IOException {
         Random rn = new Random();
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
@@ -15,12 +16,8 @@ public class Game {
             if (inputVariable.equalsIgnoreCase("Выкл")) {
                 break;
             } else if (inputVariable.equals("1")) {
-                randomNum = rn.nextInt(2) + 1;
                 GameWithComputer.computer();
             } else if (inputVariable.equals("2")) {
-                System.out.println("Введите имена игроков через пробел");
-                Operational.players(reader.readLine());
-                System.out.println(" ");
                 GameWithFriend.friend();
             }
         }

@@ -1,8 +1,11 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.io.InputStreamReader;
 import java.util.Random;
 
 public class Operational {
-    static int moveNumber = 1;
-    static String input;
+    static int randomMove;
+    static int moveNumber = 0;
     static int playerNumber = 0;
     static String[] field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
     static String variable;
@@ -10,23 +13,11 @@ public class Operational {
     static String player1 = "";
     static String player2 = "";
     static boolean isWinner = false;
-    static String reRepeatMove = " ";
-
-    public static void equatingPlayer() {
-        for (int i = 1; i <= moveNumber; i++) {
-            playerNumber = i % 2 + 1;
-        }
-    }
-
-    public static void currentTurn() {
-        if (playerNumber == 1) {
-            System.out.println("Ходят нолики");
-            variable = "O";
-        } else if (playerNumber == 2) {
-            System.out.println("Ходят крестики");
-            variable = "X";
-        }
-    }
+    static int playerMove;
+    static int playerIndex;
+    static int computerIndex;
+    static String[] playerNameSplit;
+    static String input;
 
     public static void checker() {
         // Все возможные выигрышные комбинации
@@ -48,61 +39,71 @@ public class Operational {
             if ((first.equals("O")) && first.equals(second) && second.equals(third)) {
                 System.out.println("ПОБЕДА НОЛИКОВ");
                 isWinner = true;  // Победа
-                return;
             }
             if (first.equals("X") && first.equals(second) && second.equals(third)) {
                 isWinner = true;  // Победа
                 System.out.println("ПОБЕДА КРЕСТИКОВ");
-                return;
             }
+        }
+
+        boolean fullBoard = true;
+        for (String cell : field) {
+            if (cell.equals("1") || cell.equals("2") || cell.equals("3") || cell.equals("4") ||
+                    cell.equals("5") || cell.equals("6") || cell.equals("7") || cell.equals("8") ||
+                    cell.equals("9")) {
+                fullBoard = false;
+                break;
+            }
+        }
+        if (fullBoard) {
+            System.out.println("Ничья!");
+            isWinner = true;
         }
     }
 
     public static void enter(String input) {
-
         if (reEntry.contains(input)) {
             return;
         }
-            switch (input) {
-                case "1":
-                    field[0] = variable;
-                    reEntry += input;
-                    break;
-                case "2":
-                    field[1] = variable;
-                    reEntry += input;
-                    break;
-                case "3":
-                    field[2] = variable;
-                    reEntry += input;
-                    break;
-                case "4":
-                    field[3] = variable;
-                    reEntry += input;
-                    break;
-                case "5":
-                    field[4] = variable;
-                    reEntry += input;
-                    break;
-                case "6":
-                    field[5] = variable;
-                    reEntry += input;
-                    break;
-                case "7":
-                    field[6] = variable;
-                    reEntry += input;
-                    break;
-                case "8":
-                    field[7] = variable;
-                    reEntry += input;
-                    break;
-                case "9":
-                    field[8] = variable;
-                    reEntry += input;
-                    break;
-            }
+        switch (input) {
+            case "1":
+                field[0] = variable;
+                reEntry += input;
+                break;
+            case "2":
+                field[1] = variable;
+                reEntry += input;
+                break;
+            case "3":
+                field[2] = variable;
+                reEntry += input;
+                break;
+            case "4":
+                field[3] = variable;
+                reEntry += input;
+                break;
+            case "5":
+                field[4] = variable;
+                reEntry += input;
+                break;
+            case "6":
+                field[5] = variable;
+                reEntry += input;
+                break;
+            case "7":
+                field[6] = variable;
+                reEntry += input;
+                break;
+            case "8":
+                field[7] = variable;
+                reEntry += input;
+                break;
+            case "9":
+                field[8] = variable;
+                reEntry += input;
+                break;
         }
-
+    }
 
     public static void fieldShower() {
         System.out.println("/---_---_---\\");
@@ -125,13 +126,18 @@ public class Operational {
 
     public static void players(String playerName) {
         Random rn = new Random();
-        String[] playerNameSplit = playerName.split(" ");
+        playerNameSplit = playerName.split(" ");
         int randomNum = rn.nextInt(2) + 1;
         int indexPl1 = randomNum - 1;
         player1 = playerNameSplit[indexPl1];
         System.out.println(player1 + " Игрок 1");
         player2 = playerNameSplit[indexPl1 == 0 ? 1 : 0];
         System.out.println(player2 + " Игрок 2");
+    }
+
+    // Функция для блокировки хода противника
+    public static int blockOpponent(String variableOpponent) {
+        return canWin(variableOpponent);
     }
 
     // Функция для проверки возможного победного хода
@@ -142,6 +148,7 @@ public class Operational {
                 {0, 4, 8}, {2, 4, 6}
         };
 
+        // Перебираем все возможные комбинации и ищем возможность для победы
         for (int[] combination : winningCombinations) {
             int countPlayer = 0;
             int emptyCell = -1;
@@ -153,6 +160,7 @@ public class Operational {
                 }
             }
 
+            // Если найдено два символа игрока и одно пустое место, то можно победить
             if (countPlayer == 2 && emptyCell != -1) {
                 return emptyCell;  // Возвращаем индекс пустой клетки для победы
             }
@@ -161,14 +169,67 @@ public class Operational {
         return -1; // Нет выигрышного хода
     }
 
-    // Функция для блокировки хода противника
-    public static void blockOpponent() {
-        String opponent = (playerNumber == 1) ? "X" : "O"; // Находим символ противника
-        int blockMove = canWin(opponent); // Проверяем, есть ли возможность у противника выиграть
-        if (blockMove != -1) {
-            System.out.println("Компьютер блокирует победу противника!");
-            enter(String.valueOf(blockMove + 1));
+    public static int orderOfTheMove(int moveNumber) {
+        for (int i = 1; i <= moveNumber; i++) {
+            playerMove = i % 2;
         }
+        return playerMove;
     }
 
+    public static int computerMotion(int x) {
+        Random rn = new Random();
+        randomMove = rn.nextInt(9) + 1;
+        playerNumber = x;
+        variable = (playerNumber == 1) ? "X" : "O";
+
+        String variableOpponent = (variable.equals("X")) ? "O" : "X";
+        if (canWin(variable) != -1) {
+            computerIndex = canWin(variable) + 11;
+        } else if (blockOpponent(variableOpponent) != -1) {
+            System.out.println("Компьютер блокирует победу противника!");
+            computerIndex = blockOpponent(variableOpponent) + 1;
+        } else {
+            while (true) {
+                if (reEntry.contains(String.valueOf(randomMove))) {
+                } else {
+                    computerIndex = randomMove;
+                    break;
+                }
+            }
+        }
+        return computerIndex;
     }
+
+    public static int playerMotion(int x) throws IOException {
+        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        playerNumber = x;
+        variable = (playerNumber == 1) ? "X" : "O";
+        while (true) {
+            input = reader.readLine();
+            if (input.equalsIgnoreCase("выход")) {
+                System.out.println("Выход");
+                break;
+            }
+            try {
+                Integer.parseInt(input);
+            } catch (NumberFormatException exception) {
+                System.out.println("Ошибка ввода");
+                continue;
+            }
+            if (Integer.parseInt(input) <= 0) {
+                System.out.println("Ошибка повторите");
+                continue;
+            }
+            if (Integer.parseInt(input) >= 10) {
+                System.out.println("Ошибка повторите");
+                continue;
+            }
+            if (reEntry.contains(input)) {
+                System.out.println("Ошибка ввода, поле уже занято, повторите");
+                continue;
+            }
+            return playerIndex = Integer.parseInt(input);
+        }
+        return playerIndex;
+    }
+}
