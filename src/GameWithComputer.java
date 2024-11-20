@@ -4,177 +4,52 @@ import java.io.InputStreamReader;
 import java.util.Random;
 
 public class GameWithComputer {
-    static int randomMove;
-    static  boolean a = true;
+    static String indexMove;
+    static int player0;
 
     public static void computer() throws IOException {
-        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-        Random rn = new Random();
-
+        Operational.players("computer player");
         while (true) {
-
             Operational.checker();
             if (Operational.isWinner) {
                 Operational.fieldShower();
                 System.out.println("Сброс поля");
+                Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+                Operational.moveNumber = 0;
                 break;
             }
-            if (Game.randomNum == 1) { while (true) {
-
-                Operational.playerNumber = 2;
-                Operational.currentTurn();
-                Operational.fieldShower();
-                int move = Operational.canWin("X");
-                if (move != -1) {
-                    Operational.enter(String.valueOf(move + 1));
-                    Game.randomNum = 4;
-                    Operational.moveNumber++;
-                    Operational.fieldShower();
-                    a = false;
-                    continue;
-                }
-                Operational.blockOpponent();
-                move = Operational.canWin("O");
-                if (move != -1) {
-                    Operational.enter(String.valueOf(move + 1));
-                    System.out.println("Компьютер заблокировал ход!");
-                    a = false;
-                    Game.randomNum = 4;
-                    Operational.moveNumber++;
-                    Operational.fieldShower();
-                    break;
-                }
-                if (Operational.reEntry.contains(String.valueOf(randomMove))) {
-                    if (Operational.reRepeatMove.equalsIgnoreCase(Operational.variable)) {
-                        if (Game.randomNum == 1) {
-                            Game.randomNum = 4;
-                            break;
-                        }
-                        return ;
-                    }
-                }
-                if (a) {
-                        randomMove = rn.nextInt(9) + 1;
-                        System.out.println("Компьютер делает случайный ход!");
-                        Operational.enter(String.valueOf(randomMove));
-                        Operational.moveNumber++;
-                        Game.randomNum = 4;
-                        Operational.fieldShower();
-                        break;
-                    }
-                }
-            } else if (Game.randomNum == 2) {
-                System.out.printf("Игра с компьютером, ход номер: %d\n", Operational.moveNumber);
-                Operational.fieldShower();
-                Operational.playerNumber = 2;
-                Operational.currentTurn();
-                System.out.println("Введите индекс клетки или выход для завершения игры");
-                Operational.input = reader.readLine();
-
-                if (Operational.input.equalsIgnoreCase("выход")) {
-                    break;
-                }
-                try {
-                    Integer.parseInt(Operational.input);
-                } catch (NumberFormatException exception) {
-                    System.out.println("Ошибка ввода");
-                    Operational.fieldShower();
-                    continue;
-                }
-
-                int cell = Integer.parseInt(Operational.input);
-                if (cell <= 0 || cell >= 10) {
-                    System.out.println("Ошибка! Повторите ввод");
-                    continue;
-                }
-                Operational.enter(Operational.input);
-                Game.randomNum = 3;  // Следующий ход — крестики
-                Operational.moveNumber++;
-                Operational.fieldShower();
-            } else if (Game.randomNum == 3) {
-                while (true) {
-                    Operational.playerNumber = 1;
-                    Operational.currentTurn();
-
-                    Operational.fieldShower();
-                    int move = Operational.canWin("O");
-                    if (move != -1) {
-                        Operational.enter(String.valueOf(move + 1));
-                        Game.randomNum = 2;
-                        Operational.moveNumber++;
-                        Operational.fieldShower();
-                        continue;
-                    }
-                    Operational.blockOpponent();
-                    move = Operational.canWin("X");
-                    if (move != -1) {
-                        Operational.enter(String.valueOf(move + 1));
-                        System.out.println("Компьютер заблокировал ход!");
-                        Game.randomNum = 2;
-                        Operational.moveNumber++;
-                        Operational.fieldShower();
-                        return;
-
-                    } else if (Operational.reEntry.contains(String.valueOf(randomMove))) {
-                        return;
-                    } else {
-                        randomMove = rn.nextInt(9) + 1;
-                        System.out.println("Компьютер делает случайный ход!");
-                        Operational.enter(String.valueOf(randomMove));
-                        Operational.moveNumber++;
-                        Game.randomNum = 2;
-                        Operational.fieldShower();
-                        break;
-                    }
-                }
-            }
-            // Следующий ход за игрока (нолики)
-            if (Game.randomNum == 4) {
-                System.out.printf("Игра с компьютером, ход номер: %d\n", Operational.moveNumber);
-                Operational.fieldShower();
-                Operational.playerNumber = 1;
-                Operational.currentTurn();
-                System.out.println("Введите индекс клетки или выход для завершения игры");
-                Operational.input = reader.readLine();
-
-                if (Operational.input.equalsIgnoreCase("выход")) {
-                    break;
-                }
-
-                try {
-                    Integer.parseInt(Operational.input);
-                } catch (NumberFormatException exception) {
-                    System.out.println("Ошибка ввода");
-                    Operational.fieldShower();
-                    continue;
-                }
-
-                int cell = Integer.parseInt(Operational.input);
-                if (cell <= 0 || cell >= 10) {
-                    System.out.println("Ошибка! Повторите ввод");
-                    Operational.fieldShower();
-                    continue;
-                }
-                Operational.enter(Operational.input);
-                Game.randomNum = 1;  // Следующий ход — крестики
-                Operational.moveNumber++;
-            }
-            if (Operational.moveNumber == 9) { // Если поле заполнилось (ничья)
-                Operational.fieldShower();
+            Operational.fieldShower();
+            Operational.moveNumber++;
+            if (Operational.moveNumber == 10) {
+                Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
                 System.out.println("Ничья, сброс поля");
                 break;
             }
-            if (Operational.isWinner) { // Если есть победитель
-                Operational.fieldShower();
-                System.out.println("Сброс поля");
-                break;
+            System.out.println(Operational.moveNumber + ": ход");
+            player0 = Operational.orderOfTheMove(Operational.moveNumber);
+            if (player0 == 1) {
+                switch (Operational.player1) {
+                    case "computer":
+                        indexMove = String.valueOf(Operational.computerMotion(1));
+                        Operational.enter(indexMove);
+                        break;
+                    case "player":
+                        indexMove = String.valueOf(Operational.playerMotion(1));
+                        Operational.enter(indexMove);
+                        break;
+                }
+            } else if (player0 == 0) {
+                switch (Operational.player2) {
+                    case "computer":
+                        indexMove = String.valueOf(Operational.computerMotion(2));
+                        Operational.enter(indexMove);
+                        break;
+                    case "player":
+                        indexMove = String.valueOf(Operational.playerMotion(2));
+                        Operational.enter(indexMove);
+                        break;
+                }
             }
         }
     }
 }
-
-
-
-
-
-

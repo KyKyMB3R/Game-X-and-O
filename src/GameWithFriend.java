@@ -3,88 +3,45 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class GameWithFriend {
+
+    static String indexMove;
+    static int player0;
+
     public static void friend() throws IOException {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+        System.out.println("Введите имена игроков через пробел");
+        Operational.players(reader.readLine());
         while (true) {
-            if (Game.randomNum == 1)       {                                              // player1
-                System.out.println("Игра с другом \n" + "Ход номер: " + Operational.moveNumber +
-                        "\nХодит: " + Operational.player1);
-            Operational.equatingPlayer();
-            Operational.currentTurn();
-            Operational.fieldShower();
-            System.out.println("Введите индекс клетки");
-            System.out.println("Введите выход чтобы завершить");
             Operational.checker();
-            if (Operational.isWinner) { // Победа
+            if (Operational.isWinner) {
+                Operational.fieldShower();
                 System.out.println("Сброс поля");
+                Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+                Operational.moveNumber = 0;
                 break;
             }
-            Operational.input = reader.readLine();
-            if (Operational.input.equalsIgnoreCase("выход")) {
-                break;
-            }
-            try {
-                Integer.parseInt(Operational.input);
-            } catch (NumberFormatException exception) {
-                System.out.println("Ошибка ввода");
-                continue;
-            }
-            if (Integer.parseInt(Operational.input) <= 0) {
-                System.out.println("Ошибка повторите");
-                continue;
-            }
-            if (Integer.parseInt(Operational.input) >= 10) {
-                System.out.println("Ошибка повторите");
-                continue;
-            }
-            if (Operational.reEntry.contains(Operational.input)) {
-            System.out.println("Ошибка ввода, поле уже занято, повторите");
-            continue;
-            }
-            Operational.enter(Operational.input);
-            Operational.moveNumber++;
-                Game.randomNum += 1;
-        }
-            if (Game.randomNum == 2)                                                                   //player2
-                System.out.println("Игра с другом \n" + "Ход номер: " + Operational.moveNumber +
-                        "\nХодит:  " + Operational.player2);
-            Operational.equatingPlayer();
-            Operational.currentTurn();
             Operational.fieldShower();
-            System.out.println("Введите индекс клетки");
-            System.out.println("Введите выход чтобы завершить");
-            Operational.checker();
-            if (Operational.isWinner) { // Победа
-                System.out.println("Сброс поля");
-                break;
-            }
-            Operational.input = reader.readLine();
-            if (Operational.input.equalsIgnoreCase("выход")) {
-                break;
-            }
-            try {
-                Integer.parseInt(Operational.input);
-            } catch (NumberFormatException exception) {
-                System.out.println("Ошибка ввода");
-                continue;
-            }
-            if (Integer.parseInt(Operational.input) <= 0) {
-                System.out.println("Ошибка повторите");
-                continue;
-            }
-            if (Integer.parseInt(Operational.input) >= 10) {
-                System.out.println("Ошибка повторите");
-                continue;
-            }
-            if (Operational.reEntry.contains(Operational.input)) {
-                System.out.println("Ошибка ввода, поле уже занято, повторите");
-                continue;
-            }
-            Operational.enter(Operational.input);
             Operational.moveNumber++;
-            Game.randomNum -= 1;
+            if (Operational.moveNumber == 10) {
+                Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+                System.out.println("Ничья, сброс поля");
+                break;
+            }
+            System.out.println("ход # " + Operational.moveNumber);
+            player0 = Operational.orderOfTheMove(Operational.moveNumber);
+                switch (player0) {
+                    case 1:
+                        System.out.println("Ходит " + Operational.player1);
+                        indexMove = String.valueOf(Operational.playerMotion(1));
+                        Operational.enter(indexMove);
+                        break;
+                    case 0:
+                        System.out.println("Ходит " + Operational.player2);
+                        indexMove = String.valueOf(Operational.playerMotion(2));
+                        Operational.enter(indexMove);
+                        break;
+                }
         }
-        }
-
     }
+}
 
