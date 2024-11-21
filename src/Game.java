@@ -3,19 +3,19 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 import java.util.Random;
 
-    public static void main() throws IOException {
-        Random rn = new Random();
-        BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-        while (true) {
-            System.out.println("Выберите с кем хотите играть: \n 1 - С компьютером \n 2 - С другом");
-            System.out.println("Если хотите выключить то введите выкл");
-            String inputVariable = reader.readLine();
-            if (inputVariable.equalsIgnoreCase("Выкл")) {
-                break;
-            } else if (inputVariable.equals("1")) {
-                GameWithComputer.computer();
-            } else if (inputVariable.equals("2")) {
-                GameWithFriend.friend();
-            }
+public static void main() throws IOException {
+    Random rn = new Random();
+    BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
+    while (true) {
+        System.out.println("Выберите с кем хотите играть: \n 1 - С компьютером \n 2 - С другом");
+        System.out.println("Если хотите выключить то введите выкл");
+        String inputVariable = reader.readLine();
+        if (inputVariable.equalsIgnoreCase("Выкл")) {
+            break;
+        } else if (inputVariable.equals("1")) {
+            GameWithComputer.computer();
+        } else if (inputVariable.equals("2")) {
+            GameWithFriend.friend();
         }
     }
+}

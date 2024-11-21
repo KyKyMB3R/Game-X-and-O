@@ -7,13 +7,18 @@ public class GameWithComputer {
 
     public static void computer() throws IOException {
         Operational.players("computer player");
+        Operational.moveNumber = 0;
+        Operational.isWinner = false;
+        Operational.reEntry = "";
+        Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
         while (true) {
+            if (Operational.switcher) {
+                break;
+            }
             Operational.checker();
             if (Operational.isWinner) {
                 Operational.fieldShower();
                 System.out.println("Сброс поля");
-                Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
-                Operational.moveNumber = 0;
                 break;
             }
             Operational.fieldShower();
@@ -35,6 +40,10 @@ public class GameWithComputer {
                     case "player":
                         System.out.println("Ходит игрок за крестики");
                         indexMove = String.valueOf(Operational.playerMotion(1));
+                        if (indexMove.equalsIgnoreCase("-1")) {
+                            Operational.switcher = true;
+                            break;
+                        }
                         Operational.enter(indexMove);
                         break;
                 }
@@ -48,6 +57,10 @@ public class GameWithComputer {
                     case "player":
                         System.out.println("Ходит игрок за нолики");
                         indexMove = String.valueOf(Operational.playerMotion(2));
+                        if (indexMove.equalsIgnoreCase("-1")) {
+                            Operational.switcher = true;
+                            break;
+                        }
                         Operational.enter(indexMove);
                         break;
                 }

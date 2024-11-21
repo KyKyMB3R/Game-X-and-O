@@ -18,6 +18,7 @@ public class Operational {
     static int computerIndex;
     static String[] playerNameSplit;
     static String input;
+    static boolean switcher = false;
 
     public static void checker() {
         int[][] winningCombinations = {
@@ -125,6 +126,12 @@ public class Operational {
 
     public static void players(String playerName) {
         Random rn = new Random();
+        try {
+            playerName.split(" ");
+        } catch (Exception exception) {
+            System.out.println("Ошибка ввода имен");
+            return;
+        }
         playerNameSplit = playerName.split(" ");
         int randomNum = rn.nextInt(2) + 1;
         int indexPl1 = randomNum - 1;
@@ -207,7 +214,8 @@ public class Operational {
             input = reader.readLine();
             if (input.equalsIgnoreCase("выход")) {
                 System.out.println("Выход");
-                break;
+                playerIndex = -1;
+                return playerIndex;
             }
             try {
                 Integer.parseInt(input);
@@ -229,6 +237,5 @@ public class Operational {
             }
             return playerIndex = Integer.parseInt(input);
         }
-        return playerIndex;
     }
 }
