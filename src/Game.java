@@ -1,10 +1,8 @@
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.Random;
 
 public static void main() throws IOException {
-    Random rn = new Random();
     BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
     while (true) {
         System.out.println("Выберите с кем хотите играть: \n 1 - С компьютером \n 2 - С другом");
