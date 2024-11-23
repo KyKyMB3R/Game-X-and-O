@@ -7,7 +7,10 @@ public class GameWithComputer {
 
     public static void computer() throws IOException {
         Operational.players("computer player");
-        Operational.resetComputer();
+        Operational.moveNumber = 0;
+        Operational.isWinner = false;
+        Operational.reEntry = "";
+        Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
         while (true) {
             if (Operational.switcher) {
                 break;
