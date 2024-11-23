@@ -13,6 +13,7 @@ public class GameWithFriend {
         Operational.moveNumber = 0;
         Operational.isWinner = false;
         Operational.reEntry = "";
+        Operational.switcher = false;
         Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
         while (true) {
             if (Operational.switcher) {
