@@ -184,19 +184,21 @@ public class Operational {
 
     public static int computerMotion(int x) {
         Random rn = new Random();
-        randomMove = rn.nextInt(9) + 1;
+
         playerNumber = x;
         variable = (playerNumber == 1) ? "X" : "O";
 
         String variableOpponent = (variable.equals("X")) ? "O" : "X";
         if (canWin(variable) != -1) {
-            computerIndex = canWin(variable) + 11;
+            computerIndex = canWin(variable) + 1;
         } else if (blockOpponent(variableOpponent) != -1) {
             System.out.println("Компьютер блокирует победу противника!");
             computerIndex = blockOpponent(variableOpponent) + 1;
         } else {
             while (true) {
+                randomMove = rn.nextInt(9) + 1;
                 if (reEntry.contains(String.valueOf(randomMove))) {
+                    continue;
                 } else {
                     computerIndex = randomMove;
                     break;

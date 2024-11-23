@@ -3,10 +3,8 @@ import java.io.IOException;
 import java.io.InputStreamReader;
 
 public class GameWithFriend {
-
     static String indexMove;
     static int player0;
-
 
     public static void friend() throws IOException {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
@@ -35,26 +33,26 @@ public class GameWithFriend {
             }
             System.out.println("ход # " + Operational.moveNumber);
             player0 = Operational.orderOfTheMove(Operational.moveNumber);
-                switch (player0) {
-                    case 1:
-                        System.out.println("Ходит " + Operational.player1);
-                        indexMove = String.valueOf(Operational.playerMotion(1));
-                        if (indexMove.equalsIgnoreCase("-1")) {
-                            Operational.switcher = true;
-                            break;
-                        }
-                        Operational.enter(indexMove);
+            switch (player0) {
+                case 1:
+                    System.out.println("Ходит " + Operational.player1);
+                    indexMove = String.valueOf(Operational.playerMotion(1));
+                    if (indexMove.equalsIgnoreCase("-1")) {
+                        Operational.switcher = true;
                         break;
-                    case 0:
-                        System.out.println("Ходит " + Operational.player2);
-                        indexMove = String.valueOf(Operational.playerMotion(2));
-                        if (indexMove.equalsIgnoreCase("выход")) {
-                            Operational.switcher = false;
-                            break;
-                        }
-                        Operational.enter(indexMove);
+                    }
+                    Operational.enter(indexMove);
+                    break;
+                case 0:
+                    System.out.println("Ходит " + Operational.player2);
+                    indexMove = String.valueOf(Operational.playerMotion(2));
+                    if (indexMove.equalsIgnoreCase("выход")) {
+                        Operational.switcher = false;
                         break;
-                }
+                    }
+                    Operational.enter(indexMove);
+                    break;
+            }
         }
     }
 }
