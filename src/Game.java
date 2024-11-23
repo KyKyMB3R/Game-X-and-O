@@ -11,9 +11,9 @@ public static void main() throws IOException {
         if (inputVariable.equalsIgnoreCase("Выкл")) {
             break;
         } else if (inputVariable.equals("1")) {
-            GameWithComputer.computer();
+            GameWithComputer.playComputer();
         } else if (inputVariable.equals("2")) {
-            GameWithFriend.friend();
+            GameWithFriend.playFriends();
         }
     }
 }

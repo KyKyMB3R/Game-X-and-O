@@ -8,7 +8,7 @@ public class Operational {
     static int moveNumber = 0;
     static int playerNumber = 0;
     static String[] field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
-    static String variable;
+    static String symbolCrossOrZero;
     static String reEntry = "";
     static String player1 = "";
     static String player2 = "";
@@ -18,9 +18,13 @@ public class Operational {
     static int computerIndex;
     static String[] playerNameSplit;
     static String input;
-    static boolean switcher = false;
+    static boolean rulesEnforcer = false;
+    static String exit = "-1";
+    static int currentPlayer;   
+    static int cross = 1; // X
+    static int zero = 2;  // O
 
-    public static void checker() {
+    public static void checkHaveWinnerInTable() {        // return -1 if no have a winner in table
         int[][] winningCombinations = {
                 {0, 1, 2}, // строка 1
                 {3, 4, 5}, // строка 2
@@ -38,10 +42,10 @@ public class Operational {
 
             if ((first.equals("O")) && first.equals(second) && second.equals(third)) {
                 System.out.println("ПОБЕДА НОЛИКОВ");
-                isWinner = true;  // Победа
+                isWinner = true;  // Win
             }
             if (first.equals("X") && first.equals(second) && second.equals(third)) {
-                isWinner = true;  // Победа
+                isWinner = true;  // Win
                 System.out.println("ПОБЕДА КРЕСТИКОВ");
             }
         }
@@ -56,7 +60,7 @@ public class Operational {
             }
         }
         if (fullBoard) {
-            System.out.println("Ничья!");
+            System.out.println(" ");
             isWinner = true;
         }
     }
@@ -64,44 +68,10 @@ public class Operational {
     public static void enter(String input) {
         if (reEntry.contains(input)) {
             return;
-        }
-        switch (input) {
-            case "1":
-                field[0] = variable;
-                reEntry += input;
-                break;
-            case "2":
-                field[1] = variable;
-                reEntry += input;
-                break;
-            case "3":
-                field[2] = variable;
-                reEntry += input;
-                break;
-            case "4":
-                field[3] = variable;
-                reEntry += input;
-                break;
-            case "5":
-                field[4] = variable;
-                reEntry += input;
-                break;
-            case "6":
-                field[5] = variable;
-                reEntry += input;
-                break;
-            case "7":
-                field[6] = variable;
-                reEntry += input;
-                break;
-            case "8":
-                field[7] = variable;
-                reEntry += input;
-                break;
-            case "9":
-                field[8] = variable;
-                reEntry += input;
-                break;
+        } else {
+            int x = Integer.parseInt(input);
+            field[x - 1] = symbolCrossOrZero;
+            reEntry += input;
         }
     }
 
@@ -182,15 +152,15 @@ public class Operational {
         return playerMove;
     }
 
-    public static int computerMotion(int x) {
+    public static int computerMotion(int currentSymbol) {
         Random rn = new Random();
 
-        playerNumber = x;
-        variable = (playerNumber == 1) ? "X" : "O";
+        playerNumber = currentSymbol;
+        symbolCrossOrZero = (playerNumber == 1) ? "X" : "O";
 
-        String variableOpponent = (variable.equals("X")) ? "O" : "X";
-        if (canWin(variable) != -1) {
-            computerIndex = canWin(variable) + 1;
+        String variableOpponent = (symbolCrossOrZero.equals("X")) ? "O" : "X";
+        if (canWin(symbolCrossOrZero) != -1) {
+            computerIndex = canWin(symbolCrossOrZero) + 1;
         } else if (blockOpponent(variableOpponent) != -1) {
             System.out.println("Компьютер блокирует победу противника!");
             computerIndex = blockOpponent(variableOpponent) + 1;
@@ -208,10 +178,10 @@ public class Operational {
         return computerIndex;
     }
 
-    public static int playerMotion(int x) throws IOException {
+    public static int playerMotion(int currentSymbol) throws IOException {
         BufferedReader reader = new BufferedReader(new InputStreamReader(System.in));
-        playerNumber = x;
-        variable = (playerNumber == 1) ? "X" : "O";
+        playerNumber = currentSymbol;
+        symbolCrossOrZero = (playerNumber == 1) ? "X" : "O";
         while (true) {
             input = reader.readLine();
             if (input.equalsIgnoreCase("выход")) {
@@ -240,20 +210,35 @@ public class Operational {
             return playerIndex = Integer.parseInt(input);
         }
     }
-    static void resetComputer() {
-        moveNumber = 0;
-        isWinner = false;
-        reEntry = "";
-        switcher = false;
-        field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
 
+    static void controlOfTheRules() {
+        Operational.checkHaveWinnerInTable();
+        if (Operational.isWinner) {
+            Operational.fieldShower();
+            System.out.println("Сброс поля");
+            rulesEnforcer = true;
+            return;
+        }
+        if (Operational.moveNumber == 10) {
+            Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+            System.out.println("Ничья, сброс поля");
+            rulesEnforcer = true;
+        }
     }
-    static void resetFriends() {
 
-        moveNumber = 0;
-        isWinner = false;
-        reEntry = "";
-        switcher = false;
-        field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+    static void resetAll() {
+        Operational.rulesEnforcer = false;
+        Operational.moveNumber = 0;
+        Operational.isWinner = false;
+        Operational.reEntry = "";
+        Operational.field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+    }
+    public static void appointRulesForStopGame(String EnteredNumber) {
+        if (EnteredNumber.equalsIgnoreCase("-1")) {
+            Operational.rulesEnforcer = true;
+        }
+        else {
+            Operational.enter(EnteredNumber);
+        }
     }
 }
