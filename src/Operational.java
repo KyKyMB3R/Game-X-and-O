@@ -240,4 +240,20 @@ public class Operational {
             return playerIndex = Integer.parseInt(input);
         }
     }
+    static void resetComputer() {
+        moveNumber = 0;
+        isWinner = false;
+        reEntry = "";
+        switcher = false;
+        field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+
+    }
+    static void resetFriends() {
+
+        moveNumber = 0;
+        isWinner = false;
+        reEntry = "";
+        switcher = false;
+        field = new String[]{"1", "2", "3", "4", "5", "6", "7", "8", "9"};
+    }
 }
